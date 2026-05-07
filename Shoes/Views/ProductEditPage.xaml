@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Shoes.Views.ProductEditPage"
+             BackgroundColor="White">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="15"
+                             Spacing="10">
+
+            <Label Text="{Binding PageTitle}"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="Black" />
+
+            <Image Source="{Binding ImagePreview}"
+                   HeightRequest="200"
+                   WidthRequest="300"
+                   Aspect="AspectFit"
+                   HorizontalOptions="Center" />
+
+            <Button Text="Выбрать изображение"
+                    Command="{Binding SelectImageCommand}"
+                    BackgroundColor="#00FA9A"
+                    TextColor="Black"
+                    FontSize="16" />
+
+            <Label Text="ID товара"
+                   IsVisible="{Binding IsEdit}"
+                   TextColor="Black" />
+
+            <Entry Text="{Binding Product.IdProduct}"
+                   IsReadOnly="True"
+                   IsVisible="{Binding IsEdit}" />
+
+            <Label Text="Артикул"
+                   TextColor="Black" />
+
+            <Entry Text="{Binding Product.Article}"
+                   Placeholder="Введите артикул" />
+
+            <Label Text="Наименование товара"
+                   TextColor="Black" />
+
+            <Entry Text="{Binding Product.NameProduct}"
+                   Placeholder="Введите название товара" />
+
+            <Label Text="Категория товара"
+                   TextColor="Black" />
+
+            <Picker ItemsSource="{Binding Categories}"
+                    SelectedItem="{Binding SelectedCategory}"
+                    ItemDisplayBinding="{Binding ProductCategory1}" />
+
+            <Label Text="Описание товара"
+                   TextColor="Black" />
+
+            <Editor Text="{Binding Product.Description}"
+                    Placeholder="Введите описание товара"
+                    HeightRequest="90" />
+
+            <Label Text="Производитель"
+                   TextColor="Black" />
+
+            <Picker ItemsSource="{Binding Manufacturers}"
+                    SelectedItem="{Binding SelectedManufacturer}"
+                    ItemDisplayBinding="{Binding Manufacturer1}" />
+
+            <Label Text="Поставщик"
+                   TextColor="Black" />
+
+            <Picker ItemsSource="{Binding Suppliers}"
+                    SelectedItem="{Binding SelectedSupplier}"
+                    ItemDisplayBinding="{Binding Supplier1}" />
+
+            <Label Text="Цена"
+                   TextColor="Black" />
+
+            <Entry Text="{Binding Product.Price}"
+                   Keyboard="Numeric"
+                   Placeholder="Введите цену" />
+
+            <Label Text="Единица измерения"
+                   TextColor="Black" />
+
+            <Picker SelectedItem="{Binding Product.UnitMeasurement}">
+                <Picker.Items>
+                    <x:String>пара</x:String>
+                    <x:String>шт.</x:String>
+                    <x:String>упак.</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Label Text="Количество на складе"
+                   TextColor="Black" />
+
+            <Entry Text="{Binding Product.QuantityStock}"
+                   Keyboard="Numeric"
+                   Placeholder="Введите количество" />
+
+            <Label Text="Действующая скидка"
+                   TextColor="Black" />
+
+            <Entry Text="{Binding Product.Discount}"
+                   Keyboard="Numeric"
+                   Placeholder="Введите скидку" />
+
+            <Button Text="Сохранить"
+                    Command="{Binding SaveCommand}"
+                    BackgroundColor="#00FA9A"
+                    TextColor="Black"
+                    FontSize="16" />
+
+            <Button Text="Удалить товар"
+                    Command="{Binding DeleteCommand}"
+                    IsVisible="{Binding IsEdit}"
+                    BackgroundColor="Red"
+                    TextColor="White"
+                    FontSize="16" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

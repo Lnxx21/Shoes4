@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Shoes.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:Shoes.Views"
+    Title="Обувь"
+    Shell.FlyoutBehavior="Disabled"
+    Shell.BackgroundColor="#FFFFFF"
+    Shell.TitleColor="Black">
+
+    <ShellContent
+        Title="Авторизация"
+        ContentTemplate="{DataTemplate views:LoginPage}"
+        Route="LoginPage" />
+
+</Shell>

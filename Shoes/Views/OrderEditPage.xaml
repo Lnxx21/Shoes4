@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Shoes.Views.OrderEditPage"
+             BackgroundColor="White">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="15"
+                             Spacing="12">
+
+            <Label Text="{Binding TitleText}"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="Black"/>
+
+            <Label Text="Артикул"
+                   TextColor="Black"/>
+
+            <Entry Text="{Binding Article}"
+                   Placeholder="Введите артикул товара"
+                   TextColor="Black"/>
+
+            <Label Text="Статус заказа"
+                   TextColor="Black"/>
+
+            <Picker ItemsSource="{Binding OrderStatuses}"
+                    SelectedItem="{Binding OrderStatus}"
+                    TextColor="Black"/>
+
+            <Label Text="Адрес пункта выдачи"
+                   TextColor="Black"/>
+
+            <Picker ItemsSource="{Binding PickUpPoints}"
+                    SelectedItem="{Binding SelectedPickUpPoint}"
+                    ItemDisplayBinding="{Binding Address}"
+                    TextColor="Black"/>
+
+            <Label Text="Дата заказа"
+                   TextColor="Black"/>
+
+            <DatePicker Date="{Binding DateOrder}"
+                        TextColor="Black"/>
+
+            <Label Text="Дата выдачи"
+                   TextColor="Black"/>
+
+            <DatePicker Date="{Binding DateDelivery}"
+                        TextColor="Black"/>
+
+            <Button Text="Сохранить"
+                    Command="{Binding SaveCommand}"
+                    BackgroundColor="#00FA9A"
+                    TextColor="Black"
+                    CornerRadius="8"
+                    Margin="0,10,0,0"/>
+
+            <Button Text="Удалить заказ"
+                    Command="{Binding DeleteCommand}"
+                    IsVisible="{Binding IsDeleteVisible}"
+                    BackgroundColor="Red"
+                    TextColor="White"
+                    CornerRadius="8"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,295 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Shoes.Views.MainPage"
+             BackgroundColor="#FFFFFF">
+
+    <Grid RowDefinitions="Auto,Auto,*"
+          BackgroundColor="#FFFFFF">
+
+        <Grid Grid.Row="0"
+              ColumnDefinitions="Auto,*,Auto,Auto,Auto"
+              Padding="10"
+              BackgroundColor="#FFFFFF">
+
+            <Image Grid.Column="0"
+                   Source="icon.png"
+                   HeightRequest="55"
+                   WidthRequest="55"
+                   HorizontalOptions="Start"
+                   VerticalOptions="Center"
+                   Aspect="AspectFit" />
+
+            <Label Grid.Column="1"
+                   Text="Товары"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="Black"
+                   VerticalOptions="Center"
+                   Margin="15,0,0,0" />
+
+            <Label Grid.Column="2"
+                   Text="{Binding UserFullName}"
+                   FontSize="16"
+                   FontAttributes="Bold"
+                   TextColor="Black"
+                   HorizontalOptions="End"
+                   VerticalOptions="Center"
+                   Margin="10,0" />
+
+            <Button Grid.Column="3"
+                    Text="Заказы"
+                    Clicked="OrdersButton_Clicked"
+                    IsVisible="{Binding IsManagerOrAdmin}"
+                    BackgroundColor="#00FA9A"
+                    TextColor="Black"
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    CornerRadius="8"
+                    Padding="15,8"
+                    HorizontalOptions="End"
+                    VerticalOptions="Center"
+                    Margin="10,0" />
+
+            <Button Grid.Column="4"
+                    Text="Выход"
+                    Command="{Binding LogoutCommand}"
+                    BackgroundColor="#00FA9A"
+                    TextColor="Black"
+                    FontSize="16"
+                    HorizontalOptions="End"
+                    VerticalOptions="Center"
+                    Margin="10,0,0,0" />
+
+        </Grid>
+
+        <VerticalStackLayout Grid.Row="1"
+                             Padding="10"
+                             Spacing="8"
+                             IsVisible="{Binding IsManagerOrAdmin}">
+
+            <SearchBar Placeholder="Поиск товара"
+                       Text="{Binding SearchStr}" />
+
+            <Picker Title="Поставщик"
+                    ItemsSource="{Binding Suppliers}"
+                    SelectedItem="{Binding SelectedSupplier}"
+                    ItemDisplayBinding="{Binding Supplier1}" />
+
+            <HorizontalStackLayout Spacing="15">
+
+                <Label Text="Сортировка:"
+                       VerticalOptions="Center" />
+
+                <RadioButton Content="По возрастанию количества"
+                             GroupName="Sort"
+                             IsChecked="{Binding IsSortAscending}" />
+
+                <RadioButton Content="По убыванию количества"
+                             GroupName="Sort"
+                             IsChecked="{Binding IsSortDescending}" />
+
+                <Button Text="Добавить товар"
+                        Command="{Binding AddProductCommand}"
+                        IsVisible="{Binding IsAdmin}"
+                        BackgroundColor="#00FA9A"
+                        TextColor="Black"
+                        FontSize="16" />
+
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="2"
+                        ItemsSource="{Binding Products}"
+                        SelectionMode="Single"
+                        SelectedItem="{Binding SelectedProduct}"
+                        Margin="10"
+                        BackgroundColor="#FFFFFF">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Border Padding="10"
+                            Margin="0,5"
+                            StrokeShape="RoundRectangle 6"
+                            Stroke="#CCCCCC"
+                            BackgroundColor="#FFFFFF">
+
+                        <Border.Triggers>
+
+                            <DataTrigger TargetType="Border"
+                                         Binding="{Binding IsHighDiscount}"
+                                         Value="True">
+                                <Setter Property="BackgroundColor" Value="#2E8B57" />
+                            </DataTrigger>
+
+                            <DataTrigger TargetType="Border"
+                                         Binding="{Binding IsOutOfStock}"
+                                         Value="True">
+                                <Setter Property="BackgroundColor" Value="LightBlue" />
+                            </DataTrigger>
+
+                        </Border.Triggers>
+
+                        <Grid ColumnDefinitions="110,*,100"
+                              ColumnSpacing="10">
+
+                            <Border Grid.Column="0"
+                                    StrokeShape="RoundRectangle 4"
+                                    Stroke="#DDDDDD"
+                                    BackgroundColor="#FFFFFF"
+                                    HeightRequest="130"
+                                    WidthRequest="100"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Start">
+
+                                <Image Source="{Binding Photo}"
+                                       Aspect="AspectFit"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center" />
+
+                            </Border>
+
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Spacing="4"
+                                                 VerticalOptions="Start">
+
+                                <Label Text="{Binding NameProduct}"
+                                       FontAttributes="Bold"
+                                       FontSize="17"
+                                       TextColor="Black" />
+
+                                <Label FontSize="14"
+                                       TextColor="Black">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="Описание: " />
+                                            <Span Text="{Binding Description}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+
+                                <Label FontSize="14"
+                                       TextColor="Black">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="Категория: " />
+                                            <Span Text="{Binding ProductCategory}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+
+                                <Label FontSize="14"
+                                       TextColor="Black">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="Производитель: " />
+                                            <Span Text="{Binding ManufacturerName}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+
+                                <Label FontSize="14"
+                                       TextColor="Black">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="Поставщик: " />
+                                            <Span Text="{Binding SupplierName}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+
+                                <HorizontalStackLayout Spacing="6">
+
+                                    <Label Text="Цена:"
+                                           FontSize="14"
+                                           TextColor="Black" />
+
+                                    <Label Text="{Binding Price, StringFormat='{0:N2} ₽'}"
+                                           FontSize="14"
+                                           TextColor="Black">
+
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label"
+                                                         Binding="{Binding HasDiscount}"
+                                                         Value="True">
+                                                <Setter Property="TextDecorations" Value="Strikethrough" />
+                                                <Setter Property="TextColor" Value="Red" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+
+                                    </Label>
+
+                                    <Label IsVisible="{Binding HasDiscount}"
+                                           Text="{Binding FinalPrice, StringFormat='{0:N2} ₽'}"
+                                           FontSize="14"
+                                           TextColor="Black" />
+
+                                </HorizontalStackLayout>
+
+                                <Label FontSize="14"
+                                       TextColor="Black">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="Ед. изм.: " />
+                                            <Span Text="{Binding UnitMeasurement}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+
+                                <Label FontSize="14"
+                                       TextColor="Black">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="Количество на складе: " />
+                                            <Span Text="{Binding QuantityStock}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+
+                            </VerticalStackLayout>
+
+                            <Border Grid.Column="2"
+                                    StrokeShape="RoundRectangle 4"
+                                    Stroke="#CCCCCC"
+                                    Padding="6"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center"
+                                    IsVisible="{Binding HasDiscount}"
+                                    BackgroundColor="#FFFFFF">
+
+                                <VerticalStackLayout Spacing="2"
+                                                     HorizontalOptions="Center">
+
+                                    <Label Text="СКИДКА"
+                                           FontSize="12"
+                                           TextColor="Black"
+                                           HorizontalOptions="Center" />
+
+                                    <Label Text="{Binding Discount, StringFormat='{0}%'}"
+                                           FontSize="28"
+                                           TextColor="Black"
+                                           HorizontalOptions="Center" />
+
+                                    <Label Text="{Binding FinalPrice, StringFormat='{0:N2} ₽'}"
+                                           FontSize="12"
+                                           TextColor="Black"
+                                           HorizontalOptions="Center" />
+
+                                </VerticalStackLayout>
+
+                            </Border>
+
+                        </Grid>
+
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>
